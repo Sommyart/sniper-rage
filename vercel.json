@@ -53,23 +53,67 @@
           "value": "application/json"
         }
       ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/download",
-      "destination": "https://github.com/Sommyart/sniper-rage/releases/download/android-latest/SniperRage.apk",
-      "permanent": false
-    },
-    {
-      "source": "/apk",
-      "destination": "https://github.com/Sommyart/sniper-rage/releases/download/android-latest/SniperRage.apk",
-      "permanent": false
     },
     {
       "source": "/SniperRage.apk",
-      "destination": "https://github.com/Sommyart/sniper-rage/releases/download/android-latest/SniperRage.apk",
-      "permanent": false
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"SniperRage.apk\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/download",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"SniperRage.apk\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"SniperRage.apk\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/download",
+      "destination": "/SniperRage.apk"
+    },
+    {
+      "source": "/apk",
+      "destination": "/SniperRage.apk"
     }
   ]
 }
