@@ -259,6 +259,17 @@ console.log("cache stamp: " + stamp);
   e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(off, 16);
   const zipName = "bundle-" + version + ".zip";
   fs.writeFileSync(path.join(APPDIR, zipName), Buffer.concat(local.concat([cd, e])));
-  fs.writeFileSync(path.join(APPDIR, "update.json"), JSON.stringify({ version, url: "https://sniper-rage.vercel.app/app/" + zipName }, null, 2));
+  fs.writeFileSync(path.join(APPDIR, "update.json"), JSON.stringify({ version, url: "https://sniper.sommyartimagery.online/app/" + zipName }, null, 2));
   console.log("  app bundle", zipName, Math.round((off + cd.length) / 1048576), "MB");
+})();
+
+/* ---- the Android app, served from the site itself ----
+   downloads/SniperRage.apk is kept in the repo (the Android build workflow
+   refreshes it). Copying it into the output makes /SniperRage.apk, /download
+   and /apk download it straight from the game's own domain. */
+(function copyApk(){
+  const apk = path.join(ROOT, "downloads", "SniperRage.apk");
+  if (!fs.existsSync(apk)) { console.log("no downloads/SniperRage.apk, skipping the APK"); return; }
+  fs.copyFileSync(apk, path.join(SITE, "SniperRage.apk"));
+  console.log("public/SniperRage.apk  " + (fs.statSync(apk).size / 1048576).toFixed(1) + " MB");
 })();
