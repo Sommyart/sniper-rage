@@ -54,5 +54,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/download",
+      "destination": "https://github.com/Sommyart/sniper-rage/releases/download/android-latest/SniperRage.apk",
+      "permanent": false
+    },
+    {
+      "source": "/apk",
+      "destination": "https://github.com/Sommyart/sniper-rage/releases/download/android-latest/SniperRage.apk",
+      "permanent": false
+    },
+    {
+      "source": "/SniperRage.apk",
+      "destination": "https://github.com/Sommyart/sniper-rage/releases/download/android-latest/SniperRage.apk",
+      "permanent": false
+    }
   ]
 }
